@@ -1,0 +1,85 @@
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .6s cubic-bezier(.16,.84,.44,1), transform .6s cubic-bezier(.16,.84,.44,1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.type-cursor {
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+#nav.scrolled {
+  background-color: rgb(255 255 255 / 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom-color: rgb(226 232 240);
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.04);
+}
+html.dark #nav.scrolled {
+  background-color: rgb(15 23 42 / 0.85);
+  border-bottom-color: rgb(30 41 59);
+}
+
+body {
+  background-image: radial-gradient(rgb(59 130 246 / 0.09) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+html.dark body {
+  background-image: radial-gradient(rgb(59 130 246 / 0.13) 1px, transparent 1px);
+}
+
+.hero-glow {
+  position: absolute;
+  top: -10%;
+  right: -10%;
+  width: 55%;
+  height: 70%;
+  background: radial-gradient(circle, rgba(59,130,246,0.20), transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+.hero-glow-2 {
+  position: absolute;
+  bottom: -15%;
+  left: -10%;
+  width: 40%;
+  height: 50%;
+  background: radial-gradient(circle, rgba(124,111,255,0.16), transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+html.dark .hero-glow {
+  background: radial-gradient(circle, rgba(59,130,246,0.24), transparent 70%);
+}
+html.dark .hero-glow-2 {
+  background: radial-gradient(circle, rgba(124,111,255,0.18), transparent 70%);
+}
+
+.photo-glow {
+  position: absolute;
+  inset: -14px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(59,130,246,0.25), transparent 70%);
+  filter: blur(18px);
+  z-index: 0;
+}
+
+#navToggle.open .nt-bar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+#navToggle.open .nt-bar:nth-child(2) { opacity: 0; }
+#navToggle.open .nt-bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
