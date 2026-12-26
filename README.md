@@ -2,6 +2,6 @@
 
 My personal portfolio site.
 
-🔗 Live: https://portfolio-virid-one-7xu0l9vrsb.vercel.app
+🔗 Live: https://nammikaparthiv.vercel.app
 
 Built with HTML, Tailwind CSS, and JavaScript.
